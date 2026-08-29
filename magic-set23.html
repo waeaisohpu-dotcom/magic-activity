@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ความลับของวงแหวนเวทมนตร์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        magicRed: '#ff7675',
+                        magicBlue: '#74b9ff',
+                        magicYellow: '#ffeaa7',
+                        magicPurple: '#a29bfe',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+        }
+        .venn-circle {
+            mix-blend-mode: multiply;
+            transition: all 0.5s ease;
+        }
+        .student-icon {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+            transform: scale(0.5);
+            line-height: 1;
+        }
+        @keyframes popIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .pointer-events-none {
+            pointer-events: none;
+        }
+        /* ซ่อนโหมดที่ไม่ได้ใช้งาน */
+        .hidden-mode {
+            display: none !important;
+        }
+        
+        /* 3-Set Venn Specific Positions */
+        .venn-3-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 1 / 1;
+            margin: 0 auto;
+        }
+        .circle-3-A { top: 5%; left: 15%; width: 55%; height: 55%; }
+        .circle-3-B { top: 5%; right: 15%; width: 55%; height: 55%; }
+        .circle-3-C { bottom: 5%; left: 22.5%; width: 55%; height: 55%; }
+        
+        /* โซนสำหรับ 3 วง */
+        .zone-3-A { top: 15%; left: 15%; width: 30%; height: 25%; }
+        .zone-3-B { top: 15%; right: 15%; width: 30%; height: 25%; }
+        .zone-3-C { bottom: 10%; left: 35%; width: 30%; height: 25%; }
+        .zone-3-AB { top: 25%; left: 40%; width: 20%; height: 15%; }
+        .zone-3-AC { top: 45%; left: 25%; width: 20%; height: 15%; }
+        .zone-3-BC { top: 45%; right: 25%; width: 20%; height: 15%; }
+        .zone-3-ABC { top: 40%; left: 40%; width: 20%; height: 15%; }
+    </style>
+</head>
+<body class="flex flex-col items-center py-8 px-4 font-sans text-gray-800">
+
+    <header class="text-center mb-6 max-w-2xl">
+        <h1 class="text-3xl md:text-4xl font-bold text-indigo-600 mb-2">🪄 ความลับของวงแหวนเวทมนตร์</h1>
+        <p class="text-lg text-gray-600">
+            มากดปุ่มเพื่อเพิ่มจำนวนเพื่อนๆ ลงในวงแหวนกันเถอะ!<br>
+        </p>
+        
+        <!-- Tab สลับโหมด -->
+        <div class="mt-4 inline-flex bg-gray-200 rounded-full p-1">
+            <button id="tab-2set" onclick="switchMode('2set')" class="px-6 py-2 rounded-full font-bold text-sm transition shadow bg-white text-indigo-600">
+                ✌️ 2 วง (ของกิน)
+            </button>
+            <button id="tab-3set" onclick="switchMode('3set')" class="px-6 py-2 rounded-full font-bold text-sm transition text-gray-600 hover:bg-gray-300">
+                🤟 3 วง (กีฬา)
+            </button>
+        </div>
+    </header>
+
+    <main class="w-full max-w-5xl bg-white rounded-3xl shadow-xl p-6 md:p-8 flex flex-col items-center">
+        
+        <!-- ============================================== -->
+        <!-- MODE 1: 2 SETS (ของกิน)                        -->
+        <!-- ============================================== -->
+        <div id="mode-2set" class="w-full flex flex-col items-center">
+            <!-- Controls (Buttons 2 Sets) -->
+            <div class="flex flex-wrap justify-center gap-4 mb-6 w-full max-w-2xl">
+                <button onclick="addStudent2('A')" class="flex-1 min-w-[120px] bg-red-100 hover:bg-red-200 border-2 border-red-400 text-red-700 font-bold py-2 px-2 rounded-xl shadow transition transform hover:scale-105 active:scale-95 flex flex-col items-center">
+                    <span class="text-xl mb-1">🍗</span>
+                    <span class="text-sm">ไก่ทอด</span>
+                </button>
+                <button onclick="addStudent2('INTERSECT')" class="flex-1 min-w-[120px] bg-purple-100 hover:bg-purple-200 border-2 border-purple-400 text-purple-700 font-bold py-2 px-2 rounded-xl shadow transition transform hover:scale-105 active:scale-95 flex flex-col items-center">
+                    <span class="text-xl mb-1">🍗+🧋</span>
+                    <span class="text-sm">ชอบทั้งคู่!</span>
+                </button>
+                <button onclick="addStudent2('B')" class="flex-1 min-w-[120px] bg-blue-100 hover:bg-blue-200 border-2 border-blue-400 text-blue-700 font-bold py-2 px-2 rounded-xl shadow transition transform hover:scale-105 active:scale-95 flex flex-col items-center">
+                    <span class="text-xl mb-1">🧋</span>
+                    <span class="text-sm">ชาไข่มุก</span>
+                </button>
+            </div>
+
+            <div class="relative w-full max-w-lg aspect-[4/3] flex items-center justify-center mb-6 select-none">
+                <div class="venn-circle absolute left-[10%] w-[55%] pb-[55%] bg-magicRed opacity-40 rounded-full border-4 border-red-500 z-10"></div>
+                <div class="venn-circle absolute right-[10%] w-[55%] pb-[55%] bg-magicBlue opacity-40 rounded-full border-4 border-blue-500 z-10"></div>
+                
+                <div class="absolute inset-0 z-20 flex">
+                    <div class="w-[35%] h-full flex flex-wrap content-center justify-center gap-1 p-4" id="z2-a"></div>
+                    <div class="w-[30%] h-full flex flex-wrap content-center justify-center gap-1 p-2" id="z2-int"></div>
+                    <div class="w-[35%] h-full flex flex-wrap content-center justify-center gap-1 p-4" id="z2-b"></div>
+                </div>
+                
+                <div class="absolute -top-4 left-[15%] text-red-600 font-bold bg-white px-3 py-1 rounded-full shadow border border-red-200 text-sm">A (ไก่ทอด)</div>
+                <div class="absolute -top-4 right-[15%] text-blue-600 font-bold bg-white px-3 py-1 rounded-full shadow border border-blue-200 text-sm">B (ชาไข่มุก)</div>
+            </div>
+
+            <div class="w-full bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-center">
+                <div class="text-lg font-bold text-gray-700 mb-2">สมการ 2 เซต (อย่าลืมลบคนซ้ำน้า!)</div>
+                <div class="flex justify-center items-center flex-wrap gap-2 text-xl md:text-2xl font-bold">
+                    <span>n(A∪B) =</span>
+                    <span id="f2-a" class="text-red-500 bg-red-100 px-2 rounded">0</span>
+                    <span class="text-gray-500">+</span>
+                    <span id="f2-b" class="text-blue-500 bg-blue-100 px-2 rounded">0</span>
+                    <span class="text-gray-500">-</span>
+                    <span id="f2-int" class="text-purple-500 bg-purple-100 px-2 rounded">0</span>
+                    <span class="text-gray-500">=</span>
+                    <span id="f2-total" class="text-white bg-indigo-500 px-3 py-1 rounded-lg">0</span>
+                </div>
+                <div class="text-sm text-gray-500 mt-2">สูตร: n(A∪B) = n(A) + n(B) - n(A∩B)</div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- MODE 2: 3 SETS (กีฬา)                          -->
+        <!-- ============================================== -->
+        <div id="mode-3set" class="w-full hidden-mode flex flex-col items-center">
+            <!-- Controls (Buttons 3 Sets) -->
+            <div class="grid grid-cols-3 gap-2 mb-4 w-full max-w-2xl text-xs md:text-sm">
+                <!-- วงเดี่ยว -->
+                <button onclick="addStudent3('A')" class="bg-red-100 hover:bg-red-200 border-2 border-red-400 text-red-700 font-bold py-1 px-1 rounded-lg shadow">⚽️ ฟุตบอลอย่างเดียว</button>
+                <button onclick="addStudent3('B')" class="bg-blue-100 hover:bg-blue-200 border-2 border-blue-400 text-blue-700 font-bold py-1 px-1 rounded-lg shadow">🏀 บาสอย่างเดียว</button>
+                <button onclick="addStudent3('C')" class="bg-yellow-100 hover:bg-yellow-200 border-2 border-yellow-500 text-yellow-700 font-bold py-1 px-1 rounded-lg shadow">🏸 แบดอย่างเดียว</button>
+                
+                <!-- สองวง -->
+                <button onclick="addStudent3('AB')" class="bg-purple-100 hover:bg-purple-200 border-2 border-purple-400 text-purple-700 font-bold py-1 px-1 rounded-lg shadow">⚽️+🏀 (ไม่แบด)</button>
+                <button onclick="addStudent3('BC')" class="bg-green-100 hover:bg-green-200 border-2 border-green-400 text-green-700 font-bold py-1 px-1 rounded-lg shadow">🏀+🏸 (ไม่ฟุต)</button>
+                <button onclick="addStudent3('AC')" class="bg-orange-100 hover:bg-orange-200 border-2 border-orange-400 text-orange-700 font-bold py-1 px-1 rounded-lg shadow">⚽️+🏸 (ไม่บาส)</button>
+                
+                <!-- สามวง -->
+                <button onclick="addStudent3('ABC')" class="col-span-3 bg-indigo-100 hover:bg-indigo-200 border-2 border-indigo-400 text-indigo-700 font-bold py-2 px-1 rounded-lg shadow text-base">🏅 ชอบกีฬาทั้ง 3 อย่าง! (A∩B∩C)</button>
+            </div>
+
+            <div class="venn-3-container select-none mb-6">
+                <!-- พื้นหลังวงกลม -->
+                <div class="venn-circle absolute circle-3-A bg-magicRed opacity-40 rounded-full border-4 border-red-500 z-10"></div>
+                <div class="venn-circle absolute circle-3-B bg-magicBlue opacity-40 rounded-full border-4 border-blue-500 z-10"></div>
+                <div class="venn-circle absolute circle-3-C bg-magicYellow opacity-40 rounded-full border-4 border-yellow-500 z-10"></div>
+                
+                <!-- ป้ายชื่อ -->
+                <div class="absolute top-[0%] left-[5%] text-red-600 font-bold bg-white px-2 py-1 rounded-full shadow border border-red-200 text-xs z-30">A (ฟุตบอล)</div>
+                <div class="absolute top-[0%] right-[5%] text-blue-600 font-bold bg-white px-2 py-1 rounded-full shadow border border-blue-200 text-xs z-30">B (บาสเกตบอล)</div>
+                <div class="absolute bottom-[0%] left-[40%] text-yellow-700 font-bold bg-white px-2 py-1 rounded-full shadow border border-yellow-200 text-xs z-30">C (แบดมินตัน)</div>
+
+                <!-- โซนวางไอคอน -->
+                <div class="absolute inset-0 z-20">
+                    <div class="absolute zone-3-A flex flex-wrap content-center justify-center gap-0.5" id="z3-a"></div>
+                    <div class="absolute zone-3-B flex flex-wrap content-center justify-center gap-0.5" id="z3-b"></div>
+                    <div class="absolute zone-3-C flex flex-wrap content-center justify-center gap-0.5" id="z3-c"></div>
+                    <div class="absolute zone-3-AB flex flex-wrap content-center justify-center gap-0.5" id="z3-ab"></div>
+                    <div class="absolute zone-3-AC flex flex-wrap content-center justify-center gap-0.5" id="z3-ac"></div>
+                    <div class="absolute zone-3-BC flex flex-wrap content-center justify-center gap-0.5" id="z3-bc"></div>
+                    <div class="absolute zone-3-ABC flex flex-wrap content-center justify-center gap-0.5" id="z3-abc"></div>
+                </div>
+            </div>
+
+            <div class="w-full bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-center">
+                <div class="text-md font-bold text-gray-700 mb-2">สมการ 3 เซต (บวกรวมทั้งหมด - ลบส่วนซ้ำ 2 วง + บวกส่วนซ้ำ 3 วงคืน!)</div>
+                
+                <div class="flex justify-center items-center flex-wrap gap-1 md:gap-2 text-sm md:text-lg font-bold">
+                    <span>n(A∪B∪C) =</span>
+                    <!-- n(A), n(B), n(C) -->
+                    <span id="f3-a" class="text-red-600 bg-red-100 px-1 rounded">0</span> <span class="text-gray-500">+</span>
+                    <span id="f3-b" class="text-blue-600 bg-blue-100 px-1 rounded">0</span> <span class="text-gray-500">+</span>
+                    <span id="f3-c" class="text-yellow-600 bg-yellow-100 px-1 rounded">0</span>
+                    
+                    <!-- -n(A∩B), -n(A∩C), -n(B∩C) -->
+                    <span class="text-gray-500">-</span> <span id="f3-ab" class="text-purple-600 bg-purple-100 px-1 rounded">0</span>
+                    <span class="text-gray-500">-</span> <span id="f3-ac" class="text-orange-600 bg-orange-100 px-1 rounded">0</span>
+                    <span class="text-gray-500">-</span> <span id="f3-bc" class="text-green-600 bg-green-100 px-1 rounded">0</span>
+                    
+                    <!-- +n(A∩B∩C) -->
+                    <span class="text-gray-500">+</span> <span id="f3-abc" class="text-indigo-600 bg-indigo-200 px-1 rounded">0</span>
+                    
+                    <span class="text-gray-500">=</span>
+                    <span id="f3-total" class="text-white bg-indigo-500 px-2 py-1 rounded-lg text-xl">0</span>
+                </div>
+                <div class="text-xs text-gray-500 mt-2">สูตร: n(A) + n(B) + n(C) - n(A∩B) - n(A∩C) - n(B∩C) + n(A∩B∩C)</div>
+            </div>
+        </div>
+
+        <button onclick="resetAll()" class="mt-6 bg-gray-800 text-white px-6 py-2 rounded-full shadow hover:bg-gray-700 transition">
+            🔄 เริ่มใหม่ทั้งหมด
+        </button>
+    </main>
+
+    <script>
+        // State management
+        let currentMode = '2set';
+        
+        let state2 = { a: 0, b: 0, int: 0 };
+        let state3 = { a: 0, b: 0, c: 0, ab: 0, bc: 0, ac: 0, abc: 0 };
+
+        const EMOJI_2 = ['👦', '👧', '🐶', '🐱', '🦊'];
+        const EMOJI_3 = ['👦', '👧'];
+
+        // Helper functions
+        function getRandomEmoji(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            
+            // Toggle UI visibility
+            document.getElementById('mode-2set').classList.toggle('hidden-mode', mode !== '2set');
+            document.getElementById('mode-3set').classList.toggle('hidden-mode', mode !== '3set');
+            
+            // Toggle Tab styling
+            const t2 = document.getElementById('tab-2set');
+            const t3 = document.getElementById('tab-3set');
+            
+            if(mode === '2set') {
+                t2.className = "px-6 py-2 rounded-full font-bold text-sm transition shadow bg-white text-indigo-600";
+                t3.className = "px-6 py-2 rounded-full font-bold text-sm transition text-gray-600 hover:bg-gray-300";
+            } else {
+                t3.className = "px-6 py-2 rounded-full font-bold text-sm transition shadow bg-white text-indigo-600";
+                t2.className = "px-6 py-2 rounded-full font-bold text-sm transition text-gray-600 hover:bg-gray-300";
+            }
+        }
+
+        // ================= 2 SETS LOGIC =================
+        function addStudent2(zone) {
+            if (zone === 'A' && state2.a < 15) state2.a++;
+            else if (zone === 'B' && state2.b < 15) state2.b++;
+            else if (zone === 'INTERSECT' && state2.int < 10) state2.int++;
+            update2Set();
+        }
+
+        function update2Set() {
+            // Render DOM
+            renderIcons('z2-a', state2.a, 'text-2xl', EMOJI_2);
+            renderIcons('z2-b', state2.b, 'text-2xl', EMOJI_2);
+            renderIcons('z2-int', state2.int, 'text-2xl', EMOJI_2);
+
+            // Calculate Math
+            const nA = state2.a + state2.int;
+            const nB = state2.b + state2.int;
+            const nIntersect = state2.int;
+            const total = nA + nB - nIntersect;
+
+            // Update Formula
+            document.getElementById('f2-a').innerText = nA;
+            document.getElementById('f2-b').innerText = nB;
+            document.getElementById('f2-int').innerText = nIntersect;
+            document.getElementById('f2-total').innerText = total;
+        }
+
+        // ================= 3 SETS LOGIC =================
+        function addStudent3(zone) {
+            // Limit to prevent overflow
+            const limit = 8; 
+            if (state3[zone.toLowerCase()] < limit) {
+                state3[zone.toLowerCase()]++;
+                update3Set();
+            }
+        }
+
+        function update3Set() {
+            // Render DOM
+            renderIcons('z3-a', state3.a, 'text-lg', EMOJI_3);
+            renderIcons('z3-b', state3.b, 'text-lg', EMOJI_3);
+            renderIcons('z3-c', state3.c, 'text-lg', EMOJI_3);
+            renderIcons('z3-ab', state3.ab, 'text-lg', EMOJI_3);
+            renderIcons('z3-bc', state3.bc, 'text-lg', EMOJI_3);
+            renderIcons('z3-ac', state3.ac, 'text-lg', EMOJI_3);
+            renderIcons('z3-abc', state3.abc, 'text-lg', EMOJI_3);
+
+            // Calculate Math (The AHA moment!)
+            // n(A) = A_only + AB_only + AC_only + ABC
+            const nA = state3.a + state3.ab + state3.ac + state3.abc;
+            const nB = state3.b + state3.ab + state3.bc + state3.abc;
+            const nC = state3.c + state3.ac + state3.bc + state3.abc;
+            
+            // n(A∩B) = AB_only + ABC
+            const nAB = state3.ab + state3.abc;
+            const nAC = state3.ac + state3.abc;
+            const nBC = state3.bc + state3.abc;
+            
+            // n(A∩B∩C) = ABC
+            const nABC = state3.abc;
+
+            const total = nA + nB + nC - nAB - nAC - nBC + nABC;
+
+            // Update Formula
+            document.getElementById('f3-a').innerText = nA;
+            document.getElementById('f3-b').innerText = nB;
+            document.getElementById('f3-c').innerText = nC;
+            document.getElementById('f3-ab').innerText = nAB;
+            document.getElementById('f3-ac').innerText = nAC;
+            document.getElementById('f3-bc').innerText = nBC;
+            document.getElementById('f3-abc').innerText = nABC;
+            document.getElementById('f3-total').innerText = total;
+        }
+
+        // ================= GENERAL =================
+        function renderIcons(elementId, targetCount, textClass, emojiArray) {
+            const container = document.getElementById(elementId);
+            while (container.children.length < targetCount) {
+                const el = document.createElement('div');
+                el.className = `student-icon ${textClass}`;
+                el.innerText = getRandomEmoji(emojiArray);
+                container.appendChild(el);
+            }
+            while (container.children.length > targetCount) {
+                container.removeChild(container.lastChild);
+            }
+        }
+
+        function resetAll() {
+            state2 = { a: 0, b: 0, int: 0 };
+            state3 = { a: 0, b: 0, c: 0, ab: 0, bc: 0, ac: 0, abc: 0 };
+            update2Set();
+            update3Set();
+        }
+
+        window.onload = () => {
+            update2Set();
+            update3Set();
+        };
+    </script>
+</body>
+</html>
